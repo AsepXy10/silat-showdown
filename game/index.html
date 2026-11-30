@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silat Showdown — Dua Pendekar di Pasar Malam</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #160d18;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+  }
+  #wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  canvas {
+    width: min(1280px, 100vw);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #241633;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+</div>
+<script type="module">
+  import { SilatGame } from './game.js';
+  const canvas = document.getElementById('game');
+  const game = new SilatGame(canvas);
+  window.__silat = game; // play-test hook: window.__silat.debugState()
+  game.start();
+</script>
+</body>
+</html>
